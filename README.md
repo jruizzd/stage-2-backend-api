@@ -6,6 +6,10 @@ The Radiology PACS Backend API is a RESTful server application designed to suppo
 
 This project was built using Node.js, Express, MongoDB, and Mongoose following REST API development best practices.
 
+# Live Backend URL:
+
+https://radiology-pacs-api-423133509280.us-central1.run.app
+
 ## Features
 
 User registration and authentication
@@ -28,3 +32,8 @@ Celebrate
 Joi
 Validator.js
 Nodemon
+
+### Deployment
+
+The backend is connected to GitHub through Google Cloud Build
+for continuous deployment.
