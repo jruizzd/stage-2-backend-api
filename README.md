@@ -28,3 +28,24 @@ Celebrate
 Joi
 Validator.js
 Nodemon
+
+### Deployment
+
+The backend is connected to GitHub through Google Cloud Build
+for continuous deployment.
+
+## Live Backend Deployment
+
+The Radiology PACS Backend API is deployed on Google Cloud Run.
+
+**Deployment URL:**
+https://radiology-pacs-api-423133509280.us-central1.run.app
+
+### Deployment Status
+
+- Express.js backend deployed successfully.
+- Public API endpoint is accessible.
+- Protected endpoints require JWT authentication.
+- MongoDB is running on a Google Cloud VM.
+- Cloud database connectivity and authenticated functionality
+  are still being verified.
