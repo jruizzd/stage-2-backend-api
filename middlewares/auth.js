@@ -1,26 +1,23 @@
 const jwt = require("jsonwebtoken");
+const UnauthorizedError = require("../error-classes/UnauthorizedError");
 
 const auth = (req, res, next) => {
+  const { authorization } = req.headers;
+
+  if (!authorization || !authorization.startsWith("Bearer ")) {
+    return next(new UnauthorizedError("Unauthorized"));
+  }
+
+  const token = authorization.replace("Bearer ", "");
+
   try {
-    const { authorization } = req.headers;
-
-    if (!authorization || !authorization.startsWith("Bearer ")) {
-      return res.status(401).send({
-        message: "Unauthorized",
-      });
-    }
-
-    const token = authorization.replace("Bearer ", "");
-
-    const payload = jwt.verify(token, "super-secret-key");
+    const payload = jwt.verify(token, process.env.JWT_SECRET);
 
     req.user = payload;
 
     return next();
-  } catch (err) {
-    return res.status(401).send({
-      message: "Unauthorized",
-    });
+  } catch {
+    return next(new UnauthorizedError("Unauthorized"));
   }
 };
 
